@@ -270,10 +270,10 @@ dialog{border-radius:18px}
     <label class="full">สถานที่<input id="place" placeholder="เช่น โรงแรม / วัด / ลิงก์แผนที่"></label>
     <label class="full">สถานะ<select id="status"></select></label>
     <h4 class="zh">② วันและเวลา</h4>
-    <label>วันที่จอง<span class="dwrap"><input id="dateT" inputmode="numeric" placeholder="วว/ดด/ปปปป" maxlength="10" autocomplete="off" required><span class="dic" aria-hidden="true">📅</span><input type="date" id="date" class="dov" tabindex="-1" aria-label="เลือกวันที่จองจากปฏิทิน"></span></label>
-    <label>ถึงวันที่ (ถ้างานหลายวัน)<span class="dwrap"><input id="date2T" inputmode="numeric" placeholder="วว/ดด/ปปปป" maxlength="10" autocomplete="off"><span class="dic" aria-hidden="true">📅</span><input type="date" id="date2" class="dov" tabindex="-1" aria-label="เลือกวันที่สิ้นสุดจากปฏิทิน"></span></label>
-    <label>เวลาเริ่มถ่าย (24 ชม.)<input id="start" inputmode="numeric" maxlength="5" placeholder="09:00" autocomplete="off" required></label>
-    <label>เวลาถ่ายเสร็จ (24 ชม.)<input id="end" inputmode="numeric" maxlength="5" placeholder="17:00" autocomplete="off" required></label>
+    <label>งานวันที่<span class="dwrap"><input id="dateT" inputmode="numeric" placeholder="วว/ดด/ปปปป" maxlength="10" autocomplete="off" required><span class="dic" aria-hidden="true">📅</span><input type="date" id="date" class="dov" tabindex="-1" aria-label="เลือกวันที่เริ่มงานจากปฏิทิน"></span></label>
+    <label>เวลา<input id="start" inputmode="numeric" maxlength="5" placeholder="09:00" autocomplete="off" required></label>
+    <label>ถึงวันที่<span class="dwrap"><input id="date2T" inputmode="numeric" placeholder="เว้นว่าง = วันเดียวกัน" maxlength="10" autocomplete="off"><span class="dic" aria-hidden="true">📅</span><input type="date" id="date2" class="dov" tabindex="-1" aria-label="เลือกวันที่สิ้นสุดจากปฏิทิน"></span></label>
+    <label>เวลา<input id="end" inputmode="numeric" maxlength="5" placeholder="17:00" autocomplete="off" required></label>
     <h4 class="zh">③ ช่างภาพและราคา</h4>
     <label>ช่างภาพ<input id="who2" list="photogs" required placeholder="ชื่อช่างภาพ"><datalist id="photogs"></datalist></label>
     <label>จำนวนช่างภาพ<input type="number" id="pcount" min="1" value="1"></label>
@@ -591,7 +591,7 @@ function formJob(){
 function checkClash(){
   var j=formJob(),w='';
   if(j.start&&j.end&&j.date&&j.who){
-    if(j.date2&&j.date2<j.date){w='ถึงวันที่ต้องไม่ก่อนวันที่จอง'}else if(toMin(j.end)<=toMin(j.start)){w='เวลาสิ้นสุดต้องหลังเวลาเริ่ม'}
+    if(j.date2&&j.date2<j.date){w='ถึงวันที่ต้องไม่ก่อนงานวันที่'}else if(toMin(j.end)<=toMin(j.start)){w='เวลาสิ้นสุดต้องหลังเวลาเริ่ม'}
     else{var c=clashes(j);if(c.length)w='เวลาทับกับ “'+c[0].title+'” ('+c[0].start+'–'+c[0].end+') ของ'+j.who+' ยังบันทึกได้ แต่ควรตรวจสอบก่อน'}
   }
   $('warn').textContent=w;
