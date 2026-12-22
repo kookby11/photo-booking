@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ตารางคิวงานช่างภาพ</title>
-<meta name="theme-color" content="#0e5a64">
+<meta name="theme-color" content="#101417">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="คิวงานช่างภาพ">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📷%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef1f2;--surface:#fff;--ink:#17222a;--mute:#5d6b73;--line:#d5dcdf;--accent:#0e5a64;--accent-ink:#fff;
@@ -111,36 +111,149 @@ textarea{resize:vertical;min-height:64px}
 }
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:pop .16s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}}}
 </style>
+
+<style id="lux">
+:root{--bg:#f6f3ec;--surface:#fffefb;--ink:#14181b;--mute:#6b7176;--line:#e5e0d5;--accent:#9a7a45;--accent-ink:#fff;--today:#fbf2dc;--off:#f1ede4;--danger:#b3261e;--cs:36%;--cl:92%;--ct:26%;--shadow:0 18px 50px rgba(20,24,27,.22);--gold:#b8955a;--gl:#f1e6cf;--gd:#6f5426;--sbbg:#101417;--sbfg:#e9e4d8;--serif:"Noto Serif Thai","Noto Serif",Georgia,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0e10;--surface:#13181b;--ink:#ece8de;--mute:#8d979c;--line:#232b30;--accent:#d2b27a;--accent-ink:#14181b;--today:#2f2a18;--off:#10151a;--danger:#ff8a80;--cs:30%;--cl:21%;--ct:82%;--shadow:0 18px 50px rgba(0,0,0,.65);--gold:#d2b27a;--gl:#2e2718;--gd:#e6cf9f;--sbbg:#080a0c;--sbfg:#e9e4d8}}
+h1,h3,h2,.month,.stat b,.brand b{font-family:var(--serif);letter-spacing:.01em}
+.ic{width:20px;height:20px;flex:none}
+.shell{--sbw:268px;display:grid;grid-template-columns:var(--sbw) minmax(0,1fr);min-height:100vh;transition:grid-template-columns .22s ease}
+.shell.col{--sbw:78px}
+.sb{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:14px;padding:16px 12px;background:var(--sbbg);color:var(--sbfg);overflow:hidden;z-index:40;border-right:1px solid rgba(255,255,255,.06)}
+.sb-top{display:flex;align-items:center;gap:8px;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.mark{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;flex:none}
+.bt{display:flex;flex-direction:column;line-height:1.2;min-width:0;white-space:nowrap}
+.bt b{font-size:1.02rem;font-weight:600;color:#f4efe3}
+.bt small{font-size:.72rem;color:rgba(233,228,216,.55)}
+.sb-tg,.burger{border:0;background:none;color:var(--sbfg);cursor:pointer;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
+.sb-tg:hover{background:rgba(255,255,255,.08)}
+.burger{display:none;color:var(--ink)}
+.sb-new{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#17120a;border-radius:12px;padding:11px 14px;font-weight:600;cursor:pointer;min-height:46px;transition:filter .15s}
+.sb-new:hover{filter:brightness(1.08)}
+.sb-nav{display:flex;flex-direction:column;gap:4px}
+.sb-foot{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:rgba(233,228,216,.78);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;position:relative;min-height:42px;white-space:nowrap}
+.nv:hover{background:rgba(255,255,255,.07);color:#fff}
+.nv.on{background:rgba(184,149,90,.16);color:#ecd6aa}
+.nv.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+.nv.dng:hover{color:#ff9d94}
+.sync{font-size:.76rem;color:rgba(233,228,216,.6);padding:4px 12px 8px;line-height:1.4;white-space:normal}
+.main{min-width:0;padding:22px 30px 48px;max-width:1440px;width:100%;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top h1{font-size:1.65rem;font-weight:600;margin:0}
+.scrim{display:none}
+.btn{border-radius:10px;border-color:var(--line);background:var(--surface);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{background:var(--gold);border-color:var(--gold);color:#17120a}
+:focus-visible{outline:2px solid var(--gold)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,149,90,.25)}
+.nav{margin-bottom:14px}
+.month{font-size:1.5rem;font-weight:600;min-width:11em}
+.cal{border-radius:16px;box-shadow:0 1px 0 rgba(20,24,27,.03),0 10px 30px rgba(20,24,27,.06);border-color:var(--line)}
+.dow div{background:var(--surface);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.cell{min-height:118px;transition:background .12s}
+.cell:hover{background:var(--off)}
+.cell.today{background:var(--today)}
+.cell.today .dn span:first-child{background:var(--ink);color:var(--bg);border-radius:999px;padding:0 9px;font-weight:600}
+.panel{border-radius:16px;padding:18px 18px;box-shadow:0 10px 30px rgba(20,24,27,.05)}
+.panel h2{font-size:1.05rem}
+.stat b{font-size:1.5rem}
+.chip{border-radius:6px}
+.lbar{margin-bottom:14px}
+.lbar input{border-radius:12px;background:var(--surface);min-height:46px;padding:10px 14px}
+.lsec{font-family:var(--serif);font-size:1.05rem;margin:20px 2px 8px;display:flex;align-items:baseline;gap:8px}
+.lsec small{font-family:inherit;color:var(--mute);font-size:.8rem}
+.lrow{--h:200;display:grid;grid-template-columns:104px minmax(0,1.7fr) minmax(0,1fr) 112px 96px;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid hsl(var(--h) 55% 48%);background:var(--surface);border-radius:12px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
+.lrow:hover{border-color:var(--gold);border-left-color:hsl(var(--h) 55% 48%)}
+.lrow small{display:block;color:var(--mute);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .ld{font-weight:600}
+.lrow .lp{text-align:right;font-family:var(--serif);font-weight:600}
+.bd{justify-self:start;padding:3px 11px;border-radius:999px;font-size:.76rem;border:1px solid var(--line);white-space:nowrap}
+.bd.s-pending{border-style:dashed;color:var(--mute)}
+.bd.s-confirmed{background:var(--gl);color:var(--gd);border-color:transparent}
+.bd.s-delivered,.bd.s-shot{background:var(--off);color:var(--mute)}
+dialog{border-radius:18px}
+.zh{color:var(--gold);letter-spacing:.04em;font-family:var(--serif)}
+.zh.first{margin-top:0}
+.sb-foot .nv{font-size:.9rem}
+@media (min-width:901px){
+ .shell.col .lb,.shell.col .bt,.shell.col .sync{display:none}
+ .shell.col .sb{padding:16px 10px}
+ .shell.col .sb-top{flex-direction:column;gap:12px}
+ .shell.col .brand{flex:none}
+ .shell.col .nv,.shell.col .sb-new{justify-content:center;padding-left:0;padding-right:0}
+ .shell.col .nv.on::before{left:-10px}
+}
+@media (max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .sb{position:fixed;left:0;top:0;width:min(300px,86vw);transform:translateX(-102%);transition:transform .22s ease;box-shadow:var(--shadow)}
+ .shell.open .sb{transform:none}
+ .shell.open .scrim{display:block;position:fixed;inset:0;background:rgba(8,12,14,.55);z-index:35}
+ .burger{display:grid}
+ .main{padding:14px 12px 40px}
+ .top h1{font-size:1.3rem}
+ .lrow{grid-template-columns:1fr auto;gap:4px 10px}
+ .lrow .lw{display:none}
+ .lrow .ld{grid-column:1/2}.lrow .lp{grid-row:1}.lrow .lc{grid-column:1/3}.lrow .bd{grid-column:1/2}
+}
+@media (max-width:640px){.cell{min-height:74px}.month{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.shell,.sb{transition:none}}
+</style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <h1>ตารางคิวงานช่างภาพ</h1>
-    <span id="sync" style="font-size:.8rem;color:var(--mute)"></span>
-    <button class="btn" id="logoutBtn" type="button" style="display:none">ออกจากระบบ</button>
-    <button class="btn" id="calBtn" type="button" style="display:none">นำเข้า Google Calendar</button>
-    <div class="sp"></div>
-    <select id="who" class="btn" aria-label="กรองตามช่างภาพ"></select>
-    <button class="btn" id="shopBtn" type="button">ตั้งค่าร้าน</button>
-    <button class="btn pri" id="newBtn">+ ลงคิวงาน</button>
+<div class="shell" id="shell">
+ <aside class="sb" id="sb" aria-label="เมนูหลัก">
+  <div class="sb-top">
+   <div class="brand"><span class="mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3l1.5-2.2h7L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg></span><span class="bt"><b>Photo Booking</b><small>ตารางคิวงานช่างภาพ</small></span></div>
+   <button class="sb-tg" id="sbToggle" type="button" aria-label="พับหรือขยายเมนู" title="พับ / ขยายเมนู"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button>
+  </div>
+  <button class="sb-new" id="newBtn" type="button" title="ลงคิวงานใหม่"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lb">ลงคิวงานใหม่</span></button>
+  <nav class="sb-nav">
+   <button class="nv on" type="button" data-view="cal" title="ปฏิทินคิวงาน"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg><span class="lb">ปฏิทินคิวงาน</span></button>
+   <button class="nv" type="button" data-view="list" title="รายการงานทั้งหมด"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="lb">รายการงานทั้งหมด</span></button>
+   <button class="nv" type="button" id="calBtn" style="display:none" title="นำเข้าจาก Google Calendar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v12M7 10.5l5 5 5-5M4.5 20h15"/></svg><span class="lb">นำเข้าจาก Google Calendar</span></button>
+   <button class="nv" type="button" id="shopBtn" title="ตั้งค่าร้าน"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lb">ตั้งค่าร้าน</span></button>
+  </nav>
+  <div class="sb-foot">
+   <div class="sync" id="sync"></div>
+   <button class="nv dng" type="button" id="clearBtn" title="ล้างข้อมูลทั้งหมด"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg><span class="lb">ล้างข้อมูลทั้งหมด</span></button>
+   <button class="nv" type="button" id="logoutBtn" style="display:none" title="ออกจากระบบ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h5v15h-5M10 8l-4 4 4 4M6 12h9"/></svg><span class="lb">ออกจากระบบ</span></button>
+  </div>
+ </aside>
+ <div class="scrim" id="scrim"></div>
+ <main class="main">
+  <header class="top">
+   <button class="burger" id="burger" type="button" aria-label="เปิดเมนู"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <h1 id="pageTitle">ปฏิทินคิวงาน</h1>
+   <div class="sp"></div>
+   <select id="who" class="btn" aria-label="กรองตามช่างภาพ"></select>
   </header>
-  <div class="nav" style="margin-bottom:12px">
+  <section id="vCal">
+   <div class="nav">
     <button class="btn" id="prev" aria-label="เดือนก่อนหน้า">‹</button>
     <div class="month" id="monthLabel"></div>
     <button class="btn" id="next" aria-label="เดือนถัดไป">›</button>
     <button class="btn" id="todayBtn">วันนี้</button>
-  </div>
-  <div class="layout">
+   </div>
+   <div class="layout">
     <div class="cal">
-      <div class="dow"><div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div></div>
-      <div class="grid" id="grid"></div>
+     <div class="dow"><div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div></div>
+     <div class="grid" id="grid"></div>
     </div>
     <aside class="side">
-      <div class="panel"><h2 id="sumTitle">สรุปเดือนนี้</h2><div class="stats" id="stats"></div><div class="legend" id="legend"></div></div>
-      <div class="panel"><h2>งานที่กำลังจะถึง</h2><ul class="up" id="upcoming"></ul></div>
-      <button class="btn del" id="clearBtn" type="button">ล้างข้อมูลทั้งหมด</button>
+     <div class="panel"><h2 id="sumTitle">สรุปเดือนนี้</h2><div class="stats" id="stats"></div><div class="legend" id="legend"></div></div>
+     <div class="panel"><h2>งานที่กำลังจะถึง</h2><ul class="up" id="upcoming"></ul></div>
     </aside>
-  </div>
+   </div>
+  </section>
+  <section id="vList" style="display:none">
+   <div class="lbar"><input id="lsearch" type="search" placeholder="ค้นหาชื่อลูกค้า เบอร์ สถานที่ ช่างภาพ…" autocomplete="off"></div>
+   <div id="listBox"></div>
+  </section>
+ </main>
 </div>
 
 <dialog id="dlg">
@@ -297,7 +410,7 @@ function render(){
   $('upcoming').innerHTML=up.length?up.map(function(j){
     return '<li><button style="--h:'+TYPES[j.type].h+'" data-id="'+j.id+'"><b>'+esc(j.title)+'</b><small>'+esc(typeName(j))+' · '+shortDate(j.date)+(j.date2&&j.date2>j.date?'–'+shortDate(j.date2):'')+' · '+j.start+'–'+j.end+' · '+esc(j.who)+'</small></button></li>';
   }).join(''):'<li class="empty">ยังไม่มีงานที่รอถ่าย กดวันที่ในปฏิทินเพื่อลงคิวงาน</li>';
-  renderWho();
+  renderWho();if(curView==='list')renderList();
 }
 function renderWho(){
   var names=Array.from(new Set(jobs.map(function(j){return j.who}).filter(Boolean))).sort();
@@ -671,6 +784,33 @@ $('clrYes').addEventListener('click',function(){
 $('lbClose').addEventListener('click',function(){$('lb').close()});
 $('lbImg').addEventListener('click',function(){$('lb').close()});
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});
+var curView='cal',lq='',shell=$('shell');
+function renderList(){
+ var td=iso(new Date()),list=visible().filter(function(j){
+  var t=[j.title,j.phone,j.line,j.fb,j.place,j.who,typeName(j),j.contact].join(' ').toLowerCase();return !lq||t.indexOf(lq)>=0});
+ var up=list.filter(function(j){return (j.date2||j.date)>=td}).sort(function(a,b){return (a.date+a.start)<(b.date+b.start)?-1:1});
+ var past=list.filter(function(j){return (j.date2||j.date)<td}).sort(function(a,b){return (a.date+a.start)<(b.date+b.start)?1:-1});
+ function row(j){var h=(TYPES[j.type]||TYPES.other).h;
+  return '<button class="lrow" style="--h:'+h+'" data-id="'+j.id+'"><span class="ld">'+shortDate(j.date)+(j.date2&&j.date2>j.date?'–'+shortDate(j.date2):'')+'<small>'+esc(j.start)+'–'+esc(j.end)+'</small></span><span class="lc"><b>'+esc(j.title)+'</b><small>'+esc(typeName(j))+(j.place?' · '+esc(j.place):'')+'</small></span><span class="lw"><small>ช่างภาพ</small>'+esc(j.who||'-')+'</span><span class="bd s-'+j.status+'">'+STATUS[j.status]+'</span><span class="lp">฿'+baht(j.price)+'</span></button>'}
+ function sec(t,a){return a.length?'<div class="lsec">'+t+'<small>'+a.length+' งาน</small></div>'+a.map(row).join(''):''}
+ $('listBox').innerHTML=(sec('กำลังจะถึง',up)+sec('ผ่านมาแล้ว',past))||'<div class="empty" style="padding:24px 4px">ยังไม่มีคิวงาน กด “ลงคิวงานใหม่” ที่เมนูซ้ายเพื่อเริ่มต้น</div>';
+}
+function setView(v){
+ curView=v;$('vCal').style.display=v==='cal'?'':'none';$('vList').style.display=v==='list'?'':'none';
+ document.querySelectorAll('.nv[data-view]').forEach(function(b){b.classList.toggle('on',b.dataset.view===v)});
+ $('pageTitle').textContent=v==='cal'?'ปฏิทินคิวงาน':'รายการงานทั้งหมด';
+ if(v==='list')renderList();
+}
+function closeSb(){shell.classList.remove('open')}
+function setCol(c){shell.classList.toggle('col',c);try{localStorage.setItem('photo-sb',c?'1':'0')}catch(e){}}
+document.querySelectorAll('.nv[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view)})});
+$('sbToggle').addEventListener('click',function(){if(window.innerWidth<=900)closeSb();else setCol(!shell.classList.contains('col'))});
+$('burger').addEventListener('click',function(){shell.classList.add('open')});
+$('scrim').addEventListener('click',closeSb);
+$('sb').addEventListener('click',function(e){if(e.target.closest('.nv,.sb-new'))closeSb()});
+$('lsearch').addEventListener('input',function(){lq=this.value.trim().toLowerCase();renderList()});
+$('listBox').addEventListener('click',function(e){var b=e.target.closest('.lrow');if(b)openForm(jobs.find(function(j){return j.id===b.dataset.id}))});
+try{if(localStorage.getItem('photo-sb')==='1')shell.classList.add('col')}catch(e){}
 load();render();cloudInit();
 })();
 </script>
