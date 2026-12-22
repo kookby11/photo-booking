@@ -386,7 +386,7 @@ async function calLoad(){
   $('calInfo').textContent=MONTHS[m]+' '+(y+543)+' · พบ '+calEv.length+' รายการ';
   $('calList').innerHTML=calEv.map(function(e,i){var p=evParts(e),h=have[e.id];
    return '<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" data-i="'+i+'" style="width:auto;min-height:0"'+(h?' disabled':' checked')+'><span><b>'+esc(e.summary||'(ไม่มีชื่อ)')+'</b><br><small style="color:var(--mute)">'+shortDate(p.date)+' · '+p.start+'–'+p.end+(e.location?' · '+esc(e.location):'')+(h?' · นำเข้าแล้ว':'')+'</small></span></label>'}).join('')||'<div class="empty">ไม่พบรายการในเดือนนี้</div>';
- }catch(e){$('calInfo').textContent='';if(e.message!=='auth')$('calMsg').textContent='โหลดปฏิทินไม่สำเร็จ ตรวจว่าเปิด Google Calendar API และอนุญาตสิทธิ์ปฏิทินแล้ว'}
+ }catch(e){$('calInfo').textContent='';if(e.message!=='auth')$('calMsg').textContent='โหลดปฏิทินไม่สำเร็จ ตรวจว่าเปิด Google Calendar API และอนุญาตสิทธิ์ปฏิทินแล้ว ('+e.message+')'}
 }
 async function calOpen(){
  $('gcal').showModal();
