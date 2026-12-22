@@ -90,6 +90,7 @@ textarea{resize:vertical;min-height:64px}
 .th .x,.th .lx{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1}
 #lb{width:min(900px,calc(100vw - 24px))}
 #auth{width:min(420px,calc(100vw - 16px))}
+.dwrap{position:relative;display:block}.dwrap>input:first-child{padding-right:44px}.dic{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}.dov{position:absolute;right:0;top:0;width:44px;height:100%;min-height:0;padding:0;border:0;opacity:0;cursor:pointer}
 #qt{width:min(720px,calc(100vw - 16px));max-height:94vh;overflow:auto}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.side{order:2}}
 @media (max-width:640px){
@@ -147,7 +148,8 @@ textarea{resize:vertical;min-height:64px}
     <label class="full">ชื่องาน / ลูกค้า<input id="title" required placeholder="เช่น งานแต่ง คุณมายด์ & คุณเต้"></label>
     <label>ประเภทงาน<select id="type"></select></label>
     <label>สถานะ<select id="status"></select></label>
-    <label>วันที่<input type="date" id="date" required></label>
+    <label>วันที่จอง<span class="dwrap"><input id="dateT" inputmode="numeric" placeholder="วว/ดด/ปปปป" maxlength="10" autocomplete="off" required><span class="dic" aria-hidden="true">📅</span><input type="date" id="date" class="dov" tabindex="-1" aria-label="เลือกวันที่จองจากปฏิทิน"></span></label>
+    <label>ถึงวันที่ (ถ้างานหลายวัน)<span class="dwrap"><input id="date2T" inputmode="numeric" placeholder="วว/ดด/ปปปป" maxlength="10" autocomplete="off"><span class="dic" aria-hidden="true">📅</span><input type="date" id="date2" class="dov" tabindex="-1" aria-label="เลือกวันที่สิ้นสุดจากปฏิทิน"></span></label>
     <label>ช่างภาพ<input id="who2" list="photogs" required placeholder="ชื่อช่างภาพ"><datalist id="photogs"></datalist></label>
     <label>เวลาเริ่ม<input type="time" id="start" required value="09:00"></label>
     <label>เวลาสิ้นสุด<input type="time" id="end" required value="17:00"></label>
@@ -247,7 +249,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(jobs))}catch(e){}clo
 function toMin(t){var p=t.split(':');return (+p[0])*60+(+p[1])}
 function clashes(j){
   return jobs.filter(function(o){
-    return o.id!==j.id&&o.date===j.date&&o.who.trim()&&o.who.trim()===j.who.trim()&&toMin(o.start)<toMin(j.end)&&toMin(j.start)<toMin(o.end);
+    return o.id!==j.id&&o.date<=(j.date2||j.date)&&j.date<=(o.date2||o.date)&&o.who.trim()&&o.who.trim()===j.who.trim()&&toMin(o.start)<toMin(j.end)&&toMin(j.start)<toMin(o.end);
   });
 }
 function visible(){return jobs.filter(function(j){return !filter||j.who===filter})}
@@ -261,12 +263,12 @@ function render(){
   var weeks=Math.ceil((first.getDay()+new Date(y,m+1,0).getDate())/7);
   for(var i=0;i<weeks*7;i++){
     var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=iso(d);
-    var day=list.filter(function(j){return j.date===s}).sort(function(a,b){return a.start<b.start?-1:1});
+    var day=list.filter(function(j){return j.date<=s&&(j.date2||j.date)>=s}).sort(function(a,b){return a.start<b.start?-1:1});
     var cls='cell'+(d.getMonth()!==m?' off':'')+(s===todayIso?' today':'');
     html+='<div class="'+cls+'" data-date="'+s+'"><div class="dn"><span>'+d.getDate()+'</span><span class="add" aria-hidden="true">+</span></div>';
     day.slice(0,3).forEach(function(j){
       var c='chip'+(j.status==='pending'?' pending':'')+(j.status==='delivered'||j.status==='shot'?' done':'')+(clashes(j).length?' clash':'');
-      html+='<button class="'+c+'" style="--h:'+TYPES[j.type].h+'" data-id="'+j.id+'" title="'+esc(j.title+' · '+j.start+'–'+j.end+' · '+j.who)+'">'+j.start+' '+esc(j.title)+(((j.cards&&j.cards.length)||(j.slips&&j.slips.length))?' 🖼':'')+'</button>';
+      html+='<button class="'+c+'" style="--h:'+TYPES[j.type].h+'" data-id="'+j.id+'" title="'+esc(j.title+' · '+j.start+'–'+j.end+' · '+j.who)+'">'+(j.date===s?j.start+' ':'↳ ')+esc(j.title)+(((j.cards&&j.cards.length)||(j.slips&&j.slips.length))?' 🖼':'')+'</button>';
     });
     if(day.length>3)html+='<button class="more" data-date="'+s+'" data-more="1">+อีก '+(day.length-3)+' งาน</button>';
     html+='</div>';
@@ -280,9 +282,9 @@ function render(){
   $('stats').innerHTML='<div class="stat"><b>'+mj.length+'</b><span>งานทั้งหมด</span></div><div class="stat"><b>'+pend+'</b><span>รอยืนยัน</span></div><div class="stat"><b>฿'+baht(income)+'</b><span>มูลค่างาน</span></div><div class="stat"><b>฿'+baht(owed)+'</b><span>ยังไม่ได้รับ</span></div>';
   $('legend').innerHTML=Object.keys(TYPES).map(function(k){return '<span><i style="background:hsl('+TYPES[k].h+' 60% 45%)"></i>'+TYPES[k].n+'</span>'}).join('');
 
-  var up=list.filter(function(j){return j.date>=todayIso&&j.status!=='delivered'}).sort(function(a,b){return (a.date+a.start)<(b.date+b.start)?-1:1}).slice(0,5);
+  var up=list.filter(function(j){return (j.date2||j.date)>=todayIso&&j.status!=='delivered'}).sort(function(a,b){return (a.date+a.start)<(b.date+b.start)?-1:1}).slice(0,5);
   $('upcoming').innerHTML=up.length?up.map(function(j){
-    return '<li><button style="--h:'+TYPES[j.type].h+'" data-id="'+j.id+'"><b>'+esc(j.title)+'</b><small>'+shortDate(j.date)+' · '+j.start+'–'+j.end+' · '+esc(j.who)+'</small></button></li>';
+    return '<li><button style="--h:'+TYPES[j.type].h+'" data-id="'+j.id+'"><b>'+esc(j.title)+'</b><small>'+shortDate(j.date)+(j.date2&&j.date2>j.date?'–'+shortDate(j.date2):'')+' · '+j.start+'–'+j.end+' · '+esc(j.who)+'</small></button></li>';
   }).join(''):'<li class="empty">ยังไม่มีงานที่รอถ่าย กดวันที่ในปฏิทินเพื่อลงคิวงาน</li>';
   renderWho();
 }
@@ -436,7 +438,7 @@ function openForm(job,date){
   $('saveBtn').textContent=job?'บันทึกการแก้ไข':'บันทึกคิวงาน';
   $('delBtn').style.display=job?'':'none';
   var j=job||{title:'',type:'wedding',status:'pending',date:date||iso(new Date()),start:'09:00',end:'17:00',who:filter||'',place:'',price:'',deposit:'',note:''};
-  $('title').value=j.title;$('type').value=j.type;$('status').value=j.status;$('date').value=j.date;
+  $('title').value=j.title;$('type').value=j.type;$('status').value=j.status;setDate('dateT','date',j.date);setDate('date2T','date2',j.date2||'');
   $('start').value=j.start;$('end').value=j.end;$('who2').value=j.who;$('place').value=j.place;
   $('price').value=j.price;$('deposit').value=j.deposit;$('note').value=j.note;$('cust').value=j.cust||'';$('ccontact').value=j.contact||'';$('pcount').value=j.pcount||1;$('detail').value=j.detail||'';
   cur={cards:(j.cards||[]).slice(),slips:(j.slips||[]).slice(),added:[]};saved=false;$('upMsg').textContent='';thumbs('cards');thumbs('slips');logoThumb();
@@ -445,12 +447,12 @@ function openForm(job,date){
   if(!job)$('title').focus();
 }
 function formJob(){
-  return {id:editing?editing.id:uid(),title:$('title').value.trim(),type:$('type').value,status:$('status').value,date:$('date').value,start:$('start').value,end:$('end').value,who:$('who2').value.trim(),place:$('place').value.trim(),price:+$('price').value||0,deposit:+$('deposit').value||0,note:$('note').value.trim(),cust:$('cust').value.trim(),contact:$('ccontact').value.trim(),pcount:+$('pcount').value||1,detail:$('detail').value.trim(),cards:cur.cards.slice(),slips:cur.slips.slice()};
+  return {id:editing?editing.id:uid(),title:$('title').value.trim(),type:$('type').value,status:$('status').value,date:$('date').value,date2:$('date2').value||'',start:$('start').value,end:$('end').value,who:$('who2').value.trim(),place:$('place').value.trim(),price:+$('price').value||0,deposit:+$('deposit').value||0,note:$('note').value.trim(),cust:$('cust').value.trim(),contact:$('ccontact').value.trim(),pcount:+$('pcount').value||1,detail:$('detail').value.trim(),cards:cur.cards.slice(),slips:cur.slips.slice()};
 }
 function checkClash(){
   var j=formJob(),w='';
   if(j.start&&j.end&&j.date&&j.who){
-    if(toMin(j.end)<=toMin(j.start)){w='เวลาสิ้นสุดต้องหลังเวลาเริ่ม'}
+    if(j.date2&&j.date2<j.date){w='ถึงวันที่ต้องไม่ก่อนวันที่จอง'}else if(toMin(j.end)<=toMin(j.start)){w='เวลาสิ้นสุดต้องหลังเวลาเริ่ม'}
     else{var c=clashes(j);if(c.length)w='เวลาทับกับ “'+c[0].title+'” ('+c[0].start+'–'+c[0].end+') ของ'+j.who+' ยังบันทึกได้ แต่ควรตรวจสอบก่อน'}
   }
   $('warn').textContent=w;
@@ -459,12 +461,28 @@ function checkClash(){
 $('type').innerHTML=Object.keys(TYPES).map(function(k){return '<option value="'+k+'">'+TYPES[k].n+'</option>'}).join('');
 $('status').innerHTML=Object.keys(STATUS).map(function(k){return '<option value="'+k+'">'+STATUS[k]+'</option>'}).join('');
 ['date','start','end','who2'].forEach(function(id){$(id).addEventListener('input',checkClash)});
+function toTH(iso){if(!iso)return '';var q=iso.split('-');return q[2]+'/'+q[1]+'/'+(+q[0]+543)}
+function fromTH(t){var m=String(t).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!m)return '';var d=+m[1],mo=+m[2],y=+m[3];if(y>2400)y-=543;var dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return '';return y+'-'+pad(mo)+'-'+pad(d)}
+function setDate(tid,hid,iso){$(hid).value=iso||'';$(tid).value=toTH(iso);$(tid).setCustomValidity('')}
+function bindDate(tid,hid){
+ var t=$(tid),h=$(hid);
+ t.addEventListener('input',function(){
+  var v=t.value.replace(/\D/g,'').slice(0,8),o=v.slice(0,2);
+  if(v.length>2)o+='/'+v.slice(2,4);if(v.length>4)o+='/'+v.slice(4);
+  t.value=o;var iso=fromTH(o);h.value=iso;
+  t.setCustomValidity(o===''||iso?'':'รูปแบบวันที่ต้องเป็น วว/ดด/ปปปป');
+  checkClash();
+ });
+ h.addEventListener('change',function(){t.value=toTH(h.value);t.setCustomValidity('');checkClash()});
+ h.addEventListener('click',function(){try{h.showPicker()}catch(e){}});
+}
+bindDate('dateT','date');bindDate('date2T','date2');
 
 var narrow=window.matchMedia('(max-width:640px)'),dayDate=null;
 function openDay(s){
   dayDate=s;var d=new Date(s+'T00:00:00');
   $('dayTitle').textContent=d.getDate()+' '+MONTHS[d.getMonth()]+' '+(d.getFullYear()+543);
-  var list=visible().filter(function(j){return j.date===s}).sort(function(a,b){return a.start<b.start?-1:1});
+  var list=visible().filter(function(j){return j.date<=s&&(j.date2||j.date)>=s}).sort(function(a,b){return a.start<b.start?-1:1});
   $('dayList').innerHTML=list.length?list.map(function(j){
     return '<li><button style="--h:'+TYPES[j.type].h+'" data-id="'+j.id+'"><b>'+esc(j.title)+'</b><small>'+j.start+'–'+j.end+' · '+esc(j.who)+' · '+STATUS[j.status]+'</small></button></li>';
   }).join(''):'<li class="empty">ยังไม่มีคิวงานวันนี้</li>';
@@ -490,7 +508,7 @@ $('upcoming').addEventListener('click',function(e){
 $('f').addEventListener('submit',function(e){
   e.preventDefault();
   var j=formJob();
-  if(toMin(j.end)<=toMin(j.start)){checkClash();return}
+  if(toMin(j.end)<=toMin(j.start)||(j.date2&&j.date2<j.date)){checkClash();return}
   saved=true;
   cur.added.forEach(function(id){if(j.cards.indexOf(id)<0&&j.slips.indexOf(id)<0)idbDel(id)});
   if(editing){(editing.cards||[]).concat(editing.slips||[]).forEach(function(id){if(j.cards.indexOf(id)<0&&j.slips.indexOf(id)<0)idbDel(id)})}
@@ -548,7 +566,8 @@ async function drawQuote(j){
  if(limg)fit(limg,70,50,680,320);else T((S.name||'').split(' ')[0],90,250,140,600);
  T('ใบเสนอราคา',1150,130,52,600,'right');T(S.name,1150,200,28,400,'right');T('LINE : '+S.line,1150,244,28,400,'right');T(S.phone,1150,288,28,400,'right');
  var d=new Date(j.date+'T00:00:00'),dt=d.getDate()+' '+MONTHS[d.getMonth()]+' '+(d.getFullYear()+543),n=new Date(),nt=n.getDate()+' '+MONTHS[n.getMonth()]+' '+(n.getFullYear()+543);
- var det=[j.detail||TYPES[j.type].n,dt,j.start+'–'+j.end+' น.',j.place].filter(Boolean).join(' · ');
+ var dtr=dt;if(j.date2&&j.date2>j.date){var d2=new Date(j.date2+'T00:00:00');dtr=d.getDate()+' '+MONTHS[d.getMonth()]+' – '+d2.getDate()+' '+MONTHS[d2.getMonth()]+' '+(d2.getFullYear()+543)}
+ var det=[j.detail||TYPES[j.type].n,dtr,j.start+'–'+j.end+' น.',j.place].filter(Boolean).join(' · ');
  T('ลูกค้า / Customer',90,430,28,600);T(j.cust||j.title,420,430,28,400,'left',720);
  T('รายละเอียด / Detail',90,500,28,600);T(det,420,500,28,400,'left',720);
  T('ติดต่อ / Contact',90,570,28,600);T(j.contact||'-',420,570,28,400,'left',720);
