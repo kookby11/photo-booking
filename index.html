@@ -201,6 +201,7 @@ dialog{border-radius:18px}
 }
 @media (max-width:640px){.cell{min-height:74px}.month{font-size:1.15rem}}
 @media (prefers-reduced-motion:reduce){.shell,.sb{transition:none}}
+#stats{grid-template-columns:1fr;gap:16px}#stats .stat+.stat{padding-top:16px;border-top:1px solid var(--line)}#stats .stat b{font-size:1.9rem}.legend:empty{display:none}
 </style>
 </head>
 <body>
@@ -244,7 +245,7 @@ dialog{border-radius:18px}
      <div class="grid" id="grid"></div>
     </div>
     <aside class="side">
-     <div class="panel"><h2 id="sumTitle">สรุปเดือนนี้</h2><div class="stats" id="stats"></div><div class="legend" id="legend"></div></div>
+     <div class="panel"><h2 id="sumTitle">ยอดรวม</h2><div class="stats" id="stats"></div><div class="legend" id="legend"></div></div>
      <div class="panel"><h2>งานที่กำลังจะถึง</h2><ul class="up" id="upcoming"></ul></div>
     </aside>
    </div>
@@ -381,7 +382,7 @@ function visible(){return jobs.filter(function(j){return !filter||j.who===filter
 function render(){
   var y=view.getFullYear(),m=view.getMonth();
   $('monthLabel').textContent=MONTHS[m]+' '+(y+543);
-  $('sumTitle').textContent='สรุปเดือน'+MONTHS[m];
+  $('sumTitle').textContent='ยอดรวม';
   var first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
   var todayIso=iso(new Date()),list=visible(),html='';
   var weeks=Math.ceil((first.getDay()+new Date(y,m+1,0).getDate())/7);
@@ -399,12 +400,10 @@ function render(){
   }
   $('grid').innerHTML=html;
 
-  var mp=y+'-'+pad(m+1),mj=list.filter(function(j){return j.date.indexOf(mp)===0});
-  var income=mj.reduce(function(a,j){return a+(+j.price||0)},0);
-  var owed=mj.reduce(function(a,j){return a+Math.max(0,(+j.price||0)-(+j.deposit||0))},0);
-  var pend=mj.filter(function(j){return j.status==='pending'}).length;
-  $('stats').innerHTML='<div class="stat"><b>'+mj.length+'</b><span>งานทั้งหมด</span></div><div class="stat"><b>'+pend+'</b><span>รอยืนยัน</span></div><div class="stat"><b>฿'+baht(income)+'</b><span>มูลค่างาน</span></div><div class="stat"><b>฿'+baht(owed)+'</b><span>ยังไม่ได้รับ</span></div>';
-  $('legend').innerHTML=NEWT.map(function(k){return '<span><i style="background:hsl('+TYPES[k].h+' 60% 45%)"></i>'+TYPES[k].n+'</span>'}).join('');
+  var mp=y+'-'+pad(m+1),yp=y+'-';
+  function sum(pre){return list.filter(function(j){return j.date.indexOf(pre)===0}).reduce(function(a,j){return a+(+j.price||0)},0)}
+  $('stats').innerHTML='<div class="stat"><b>฿'+baht(sum(mp))+'</b><span>ยอดรวมเดือน'+MONTHS[m]+' '+(y+543)+'</span></div><div class="stat"><b>฿'+baht(sum(yp))+'</b><span>ยอดรวมทั้งปี '+(y+543)+'</span></div>';
+  $('legend').innerHTML='';
 
   var up=list.filter(function(j){return (j.date2||j.date)>=todayIso&&j.status!=='delivered'}).sort(function(a,b){return (a.date+a.start)<(b.date+b.start)?-1:1}).slice(0,5);
   $('upcoming').innerHTML=up.length?up.map(function(j){
